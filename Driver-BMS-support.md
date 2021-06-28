@@ -6,7 +6,6 @@ Supported BMS:
 Planned support:
  * [AntBMS](https://github.com/Louisvdw/dbus-serialbattery/issues/5)
  * [Coslight Battery](https://github.com/Louisvdw/dbus-serialbattery/issues/6)
- * [REC BMS](https://github.com/Louisvdw/dbus-serialbattery/issues/7)
  * [Chargery BMS](https://github.com/Louisvdw/dbus-serialbattery/issues/9)
  * [Renogy BMS](https://github.com/Louisvdw/dbus-serialbattery/issues/12)
  * [Tian Power BMS](https://github.com/Louisvdw/dbus-serialbattery/issues/14)
