@@ -22,6 +22,6 @@ If there is no log folder under /data/log/dbus-serialbattery* then check
 
 ### Forum help
 Forum thead for this driver can be found at:
-* https://energytalk.co.za/t/diy-serial-battery-driver-for-victron-gx/80
+* https://energytalk.co.za/t/diy-serial-battery-driver-for-victron-gx/80 (primary)
 * https://community.victronenergy.com/questions/76159/victron-venusos-driver-for-serial-connected-bms-av.html
 * https://diysolarforum.com/threads/victron-venusos-driver-for-serial-connected-bms-available-ltt-power-jbd-battery-overkill-solar-smart-bms.17847/
