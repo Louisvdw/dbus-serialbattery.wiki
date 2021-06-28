@@ -16,11 +16,31 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
 3. You also need to connect your BMS to the VenusOS device using a serial interface. Use a Victron branded USB->RS485 or USB->Ve.Direct(RS232) cable for best compatibility. Most FTDI/FT232R USB->serial also works (make sure it is not a fake if you don't want issues, as fakes do not have unique serialnumbers which cause problems). The FT232R already has a driver included in the VenusOS. **NB!  Only connect the Ground, Rx & Tx to the BMS** unless using a isolated cable like the Victron cables.
 
 
-## To install
+## To install or Update
+### Automatic Installer option: 
+1. Download and copy the [latest release venus-data.tar.gz](https://github.com/Louisvdw/dbus-serialbattery/releases) to the root of a USB flash drive. (A SD card is also an option for GX devices, but not for Raspberry Pi)
+2. Plug the flash drive/SD into the Venus device and reboot. It will automatically extract and install to the correct locations and try the driver on any connected devices. 
 
-3. [Option] Automatic Installer: Download and copy the [latest release venus-data.tar.gz](https://github.com/Louisvdw/dbus-serialbattery/releases) to the root of a USB flash drive or SD card(SD car option not for Raspberry Pi as you already boot from it), plug the flash drive/SD into the Venus device and reboot. It will automatically extract and install to the correct locations and try the driver on any connected devices. (The Cerbo GX currently has an known issue where this install method is not working. It should be fixed in future VenusOS releases.)
-4. Another [Option] is the SSH installer script ( Require [root access](https://www.victronenergy.com/live/ccgx:root_access) ): Log into your VenusOS device and run this script to install the latest version. This can also be used to update to the latest version. 
+(The Cerbo GX currently has an known issue where this install method is not working. It should be fixed in future VenusOS releases.)
+
+
+### SSH installer script option:
+**( Require [root access](https://www.victronenergy.com/live/ccgx:root_access) )**
+1. Log into your VenusOS device using a SSH client like Putty or bash 
+2. Run this script command to install or update to the latest release version. 
   > curl -s https://api.github.com/repos/Louisvdw/dbus-serialbattery/releases/latest | grep "browser_download_url.*gz" | cut -d : -f 2,3 | tr -d \\" | wget -O venus-data.tar.gz -qi - | tar -zxf venus-data.tar.gz -C /data
+
+
+### install Spesific version/testing option:
+**( Require [root access](https://www.victronenergy.com/live/ccgx:root_access) )**
+1. Log into your VenusOS device using a SSH client like Putty or bash 
+2. Download the version you need using the command below replacing the URL with the link to the venus-data.tar.gz version you need
+  > wget _**venus-data-URL**_
+3. Run this script command to install the update from the same location 
+  > tar -zxf venus-data.tar.gz -C /data
+
+
+***
 
 
 ## How to increase the default limits
