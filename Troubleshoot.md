@@ -15,10 +15,9 @@ There are 2 important log files on the VenusOS device to look at.
 
 The log file will tell you what the driver did and where it failed.
 If there is no log folder under /data/log/dbus-serialbattery* then check
-   - Do you have all the files and folders as in the downloaded archive?
-   - Do the files have execute permissions?
-   - Confirm all the file locations as per the manual install option 4. 
-   - Look at the logfile at /data/log/serial-starter/current to see if the serial-starter service found any error starting the serialbattery driver.
+   - Did the install have any error. Reinstall the driver, also trying an alternative method.
+   - Is the connection picked up by serial-starter? Use the command `tail -f /data/log/serial-starter/current` to show the last part of the log file as it updates, and plug your USB device in and out to see if it is picked up and what tty port it uses.
+   - Check your cable connections if the log file shows to reply from the battery.
 
 ### Forum help
 Forum thead for this driver can be found at:
