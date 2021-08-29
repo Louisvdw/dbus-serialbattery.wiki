@@ -1,4 +1,4 @@
-### Features
+## Features
 The driver will act as Battery Monitor inside VenusOS and update the following values:
 * State Of Charge
 * Voltage
@@ -9,6 +9,8 @@ The driver will act as Battery Monitor inside VenusOS and update the following v
 * min/max cell voltages
 * raise alarms from the BMS
 * available capacity
+* remaining capacity
+* total Ah drawn
 * history of charge cycles
 * set battery parameters
     - Charge Voltage Limit(CVL)
@@ -30,3 +32,21 @@ The driver will act as Battery Monitor inside VenusOS and update the following v
     - below < 20% => 5A
 
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/VRMChargeLimits.png" alt="VenusOS values" width="50%" height="50%">
+
+
+
+| Feature | JBD/LLT | Daly | ANT | MNB |
+| ---: | --- | --- | --- | --- |
+| State Of Charge | Yes | Yes | Yes | Yes |
+| Voltage | Yes | Yes | Yes | Yes |
+| Current | Yes | Yes | Yes | Yes |
+| Power | Yes | Yes | Yes | Yes |
+| battery temperature | Yes | Yes | Yes | Yes |
+| min/max cell voltages | Yes | Yes | Yes | Yes |
+| raise alarms from the BMS | Yes | ~~No~~ | Yes | Yes |
+| available capacity | Yes | Yes | Yes | Yes |
+| remaining capacity | Yes | Yes | Yes | Yes |
+| total Ah drawn | ~~No~~ | ~~No~~ | Yes | ~~No~~ |
+| history of charge cycles | Yes | Yes | Yes | Yes |
+| set battery parameters | Fixed | Fixed | Fixed | Fixed |
+| Charge current control | Yes | Yes | Yes | Yes |
