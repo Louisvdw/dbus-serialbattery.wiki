@@ -19,7 +19,7 @@ Driver support:
  * LLT Power BMS
  * Jiabaida JDB BMS
  * Overkill Solar BMS
- * Smart Daly BMS 
+ * Smart Daly BMS (not the 3/4 cell version yet)
  * ANT BMS
 
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/GXvalues.png" alt="VenusOS values" width="50%" height="50%">
