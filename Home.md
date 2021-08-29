@@ -13,12 +13,14 @@ If you would like to donate to this project, you can buy me a Ko-Fi. Get in cont
 
 
 Driver support:
- * GX device running VenusOS version 2.40 or later 
+## !NB! driver is not yet compatible with VenusOS 2.8. 
+ * GX device running VenusOS version 2.40 or later. 
 
  * LLT Power BMS
  * Jiabaida JDB BMS
  * Overkill Solar BMS
  * Smart Daly BMS 
+ * ANT BMS
 
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/GXvalues.png" alt="VenusOS values" width="50%" height="50%">
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/VRMChargeLimits.png" alt="VenusOS values" width="50%" height="50%">
