@@ -18,7 +18,7 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
 
 ## To install or Update
 ### Automatic Installer option: 
-1. Download and copy the [latest release venus-data.tar.gz](https://github.com/Louisvdw/dbus-serialbattery/releases) to the root of a USB flash drive. (A SD card is also an option for GX devices, but not for Raspberry Pi)
+1. Download and copy the [latest release venus-data.tar.gz](https://github.com/Louisvdw/dbus-serialbattery/releases) to the root of a USB flash drive that is in Fat32 format. (A SD card is also an option for GX devices, but not for Raspberry Pi)
 2. Plug the flash drive/SD into the Venus device and reboot. It will automatically extract and install to the correct locations and try the driver on any connected devices. 
 
 (The Cerbo GX currently has an known issue where this install method is not working. It should be fixed in future VenusOS releases.)
