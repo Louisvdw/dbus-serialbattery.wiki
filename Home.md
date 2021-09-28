@@ -13,7 +13,6 @@ If you would like to donate to this project, you can buy me a Ko-Fi. Get in cont
 
 
 Driver support:
-## !NB! driver is not yet compatible with VenusOS 2.8. 
  * GX device running VenusOS version 2.40 or later. 
 
  * LLT Power BMS
