@@ -16,7 +16,7 @@ Driver support:
  * GX device running VenusOS version 2.40 or later. 
 
  * LLT Power BMS
- * Jiabaida JDB BMS
+ * Jiabaida JBD BMS
  * Overkill Solar BMS
  * Smart Daly BMS 
  * Sinowealth based Daly BMS 
