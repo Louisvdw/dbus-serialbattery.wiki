@@ -1,14 +1,14 @@
-## Notice
+## NB!! Before you begin
 The driver currently implement some hard limits. Make sure your device is set up correctly and can handle these limits before you install.
- * 50A charge
- * 60A discharge
+ * 50A charge (to lower this see 2. below Settings for your GX)
+ * 60A discharge (to lower this see 2. below Settings for your GX)
  * 3.1V min cell voltage
  * 3.45V max cell voltage
 
 The cell voltages is used along with the cell count to set the battery voltage(e.g. for 16cells your battery min voltage will be 3.1x16=49.6V and max coltage 3.45x16=55.2V
 
-## Requirements
-1. You need to have a VenusOS device set up and running on your GX system (VenusGX, Cerbo, Raspberry Pi, etc) and connected to your inverter. 
+## Settings for your GX device
+1. You need to have a VenusOS device set up and running on your GX system (VenusGX, Cerbo, Raspberry Pi, etc.) and connected to your inverter. 
 In [VRM](https://vrm.victronenergy.com/) look under the device list under your installation. If you can see the Gateway (GX) and Ve.Bus System (inverter) then your GX is ready.
 2. On your GX device you need to set DVCC On. All the Share Sense option can be Off. If your battery works with lower limits, enable Limit Charge Current , Limit managed battery Charge Voltage and set the lower values as required. You can also enable Limit inverter power for Discharge Current limit under ESS. These settings will be remembered between updates. **require VenusOS (2.65+)**
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/DVCC.png" alt="DVCC values" width="50%" height="50%">
@@ -17,6 +17,8 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
 
 
 ## To install or Update
+**CerboGX users cannot use the the Automatic installer**
+
 ### Automatic Installer option: 
 1. Download and copy the [latest release venus-data.tar.gz](https://github.com/Louisvdw/dbus-serialbattery/releases) to the root of a USB flash drive that is in Fat32 format. (A SD card is also an option for GX devices, but not for Raspberry Pi)
 2. Plug the flash drive/SD into the Venus device and reboot. It will automatically extract and install to the correct locations and try the driver on any connected devices. 
@@ -28,7 +30,8 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
 **( Require [root access](https://www.victronenergy.com/live/ccgx:root_access) )**
 1. Log into your VenusOS device using a SSH client like Putty or bash 
 2. Run this script command to install or update to the latest release version. 
-  > curl -s https://api.github.com/repos/Louisvdw/dbus-serialbattery/releases/latest | grep "browser_download_url.*gz" | cut -d : -f 2,3 | tr -d \\" | wget -O venus-data.tar.gz -qi - | tar -zxf venus-data.tar.gz -C /data
+  > wget https://github.com/Louisvdw/dbus-serialbattery/blob/master/etc/dbus-serialbattery/installrelease.sh
+  > sh installrelease.sh
 
 
 ### install Spesific version/testing option:
