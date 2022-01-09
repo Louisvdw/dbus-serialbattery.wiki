@@ -29,8 +29,9 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
 ### SSH installer script option:
 **( Require [root access](https://www.victronenergy.com/live/ccgx:root_access) )**
 1. Log into your VenusOS device using a SSH client like Putty or bash 
-2. Run this script command to install or update to the latest release version. 
+2. Run these commands to install or update to the latest release version. 
   > wget https://github.com/Louisvdw/dbus-serialbattery/blob/master/etc/dbus-serialbattery/installrelease.sh
+
   > sh installrelease.sh
 
 
