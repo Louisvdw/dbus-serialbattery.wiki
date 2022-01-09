@@ -44,6 +44,17 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
   > tar -zxf venus-data.tar.gz -C /data
 
 
+## Disable the driver
+
+### Disable
+You can disable the driver so that it will not be run by the GX device. 
+To do that run the following command in SSH.
+ > sh /data/etc/dbus-serialbattery/disabledriver.sh
+
+### Enable
+To enable the driver again you can run the installer
+ > sh /data/etc/dbus-serialbattery/installrelease.sh
+
 ***
 
 
