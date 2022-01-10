@@ -5,12 +5,12 @@ Supported BMS:
  * ANT BMS
  * MNB spi BMS (disabled by default as it requires aditional manual step to install.
  * JKBMS / Heltec BMS
+ * Renogy BMS
 
 Planned support:
 
  * [Coslight Battery](https://github.com/Louisvdw/dbus-serialbattery/issues/6)
  * [Chargery BMS](https://github.com/Louisvdw/dbus-serialbattery/issues/9)
- * [Renogy BMS](https://github.com/Louisvdw/dbus-serialbattery/issues/12)
  * [Tian Power BMS](https://github.com/Louisvdw/dbus-serialbattery/issues/14)
 
 Vote for you BMS if you would like to see it supported next.
