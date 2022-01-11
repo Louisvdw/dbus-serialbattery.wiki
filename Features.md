@@ -22,31 +22,32 @@ The driver will act as Battery Monitor inside VenusOS and update the following v
   
 * Charge current control management.
   CCCM limits the charge/discharge current depending on the SOC
-    - between 98% - 100% => 1A charge
-    - between 95% - 97% => 4A charge
+    - between 99% - 100% => 5A charge
+    - between 95% - 98% => 1/4 Max charge
     - between 91% - 95% => 1/2 Max charge
-    - else Max charge and Max discharge
+    
+    - 30% - 91% => Max charge and Max discharge
       
-    - between 30% - 35% => 1/2 Max discharge
-    - between 20% - 30% => 1/4 Max discharge
-    - below < 20% => 5A
+    - between 20% - 30% => 1/2 Max discharge
+    - between 10% - 20% => 1/4 Max discharge
+    - below <= 10% => 5A
 
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/VRMChargeLimits.png" alt="VenusOS values" width="50%" height="50%">
 
 
 
-| Feature | JBD/LLT | Daly | ANT | MNB |
-| ---: | --- | --- | --- | --- |
-| State Of Charge | Yes | Yes | Yes | Yes |
-| Voltage | Yes | Yes | Yes | Yes |
-| Current | Yes | Yes | Yes | Yes |
-| Power | Yes | Yes | Yes | Yes |
-| battery temperature | Yes | Yes | Yes | Yes |
-| min/max cell voltages | Yes | Yes | Yes | Yes |
-| raise alarms from the BMS | Yes | ~~No~~ | Yes | Yes |
-| available capacity | Yes | Yes | Yes | Yes |
-| remaining capacity | Yes | Yes | Yes | Yes |
-| total Ah drawn | ~~No~~ | ~~No~~ | Yes | ~~No~~ |
-| history of charge cycles | Yes | Yes | Yes | Yes |
-| set battery parameters | Fixed | Fixed | Fixed | Fixed |
-| Charge current control | Yes | Yes | Yes | Yes |
+| Feature | JBD/LLT | Daly | ANT | MNB | JKBMS | RENOGY |
+| ---: | --- | --- | --- | --- | --- | --- |
+| State Of Charge | Yes | Yes | Yes | Yes | Yes | Yes |
+| Voltage | Yes | Yes | Yes | Yes | Yes | Yes |
+| Current | Yes | Yes | Yes | Yes | Yes | Yes |
+| Power | Yes | Yes | Yes | Yes | Yes | Yes |
+| battery temperature | Yes | Yes | Yes | Yes | Yes | Yes |
+| min/max cell voltages | Yes | Yes | Yes | Yes | Yes | Yes |
+| raise alarms from the BMS | Yes | ~~No~~ | Yes | Yes | Yes | Yes |
+| available capacity | Yes | Yes | Yes | Yes | Yes | Yes |
+| remaining capacity | Yes | Yes | Yes | Yes | Yes | Yes |
+| total Ah drawn | ~~No~~ | ~~No~~ | Yes | ~~No~~ | ~~No~~ | ~~No~~ |
+| history of charge cycles | Yes | Yes | Yes | Yes | Yes | Yes |
+| set battery parameters | Fixed | Fixed | Fixed | Fixed | Fixed | Fixed |
+| Charge current control | Yes | Yes | Yes | Yes | Yes | Yes |
