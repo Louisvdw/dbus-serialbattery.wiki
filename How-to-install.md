@@ -72,4 +72,17 @@ Edit the source to update the constants.
 
 `MAX_BATTERY_DISCHARGE_CURRENT = 60.0`
 
-There is an open [issue](https://github.com/Louisvdw/dbus-serialbattery/issues/4) to fix this fixed upper limit. 
+### How to edit utils.py
+There are 2 ways to edit it.
+You can edit it inside the GX while in SSH terminal
+or edit it on your PC and then only copy the utils.py over to the GX.
+
+#### SSH edit using Nano editor
+Log into your GX using SSH and run `nano /data/etc/dbus-serialbattery/utils.py`
+You can use the arrow keys to scroll down and edit the values you need.
+User Ctrl-O to save and Ctrl-X to exit the editor, and reboot for the settings to apply.
+
+#### Copy edited file from PC to GX device
+You can edit the file in a plain text editor on you PC like notepad on Widows. Then you need a program that can do SFTP like FileZilla.
+Connect to your GX using the same login as with SSH and copy your edited file over the existing one at /data/etc/dbus-serialbattery/utils.py
+Don't copy all the files as the required file permissions will be destroyed and your driver might fail to start.
