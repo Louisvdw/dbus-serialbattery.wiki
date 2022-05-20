@@ -12,15 +12,21 @@ The driver will act as Battery Monitor inside VenusOS and update the following v
 * remaining capacity
 * total Ah drawn
 * history of charge cycles
-* set battery parameters
+* Charge current control management (CCCM)
+* set battery parameters (DVCC)
     - Charge Voltage Limit(CVL)
     - Charge Current Limit(CCL)
     - Discharge Current Limit(DCL)
     - CVL (Battery Max) automatically adjusted by cell count * 3.45V
     - Battery Min automatically adjusted by cell count * 3.1V
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/GXvalues.png" alt="VenusOS values" width="50%" height="50%">
-  
-* Charge current control management.
+
+
+## Charge current control management  
+CCCM limits the current when the battery is close to full or close to empty. 
+When your battery is full, the reduced charge current will give the balancers in your BMS time to work
+When your battery is close to empty the reduced dicharge current will limit that a sudden large load will pull your battery cells below their protection values. 
+
   CCCM limits the charge/discharge current depending on the SOC
     - between 99% - 100% => 5A charge
     - between 95% - 98% => 1/4 Max charge
@@ -35,7 +41,7 @@ The driver will act as Battery Monitor inside VenusOS and update the following v
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/VRMChargeLimits.png" alt="VenusOS values" width="50%" height="50%">
 
 
-
+## Battery feature comparison
 | Feature | JBD/LLT | Daly | ANT | MNB | JKBMS | RENOGY |
 | ---: | --- | --- | --- | --- | --- | --- |
 | State Of Charge | Yes | Yes | Yes | Yes | Yes | Yes |
