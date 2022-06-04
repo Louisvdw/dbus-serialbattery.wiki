@@ -1,4 +1,7 @@
-### Troubleshoot
+# Troubleshoot
+### Read through the [FAQ](https://github.com/Louisvdw/dbus-serialbattery/wiki/FAQ)
+### Check your Alarm Logs in [VRM](https://vrm.victronenergy.com/)
+### Check the log files on your device
 There are 2 important log files on the VenusOS device to look at.
 * /data/log/serial-starter/current
   - serial starter will show if the driver was started against a USB port.
