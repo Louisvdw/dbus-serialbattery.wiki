@@ -7,6 +7,13 @@ The driver currently implement some hard limits. Make sure your device is set up
 
 The cell voltages is used along with the cell count to set the battery voltage(e.g. for 16cells your battery min voltage will be 3.1x16=49.6V and max coltage 3.45x16=55.2V
 
+## Settings for your BMS/Battery
+You need to first set up your BMS hardware to match your cells. You would do this if you build you own battery, or or manufacturer/installer have done this for you. 
+The important steps:
+ * Use the same cells (type, branch and capacity) and make sure they are balanced.
+ * You need to correctly set your battery capacity to match the cells you are using. Your SOC calculation will be wrong otherwise. If you use 120Ah cells then your battery capacity will be 120Ah, etc.
+ * You need to correctly set your min/max cell protection voltages. These are voltage when your BMS will disconnect to protect your cells like 2.9V and 3.65V. Your driver limits should be between these - not the same.
+
 ## Settings for your GX device
 1. You need to have a VenusOS device set up and running on your GX system (VenusGX, Cerbo, Raspberry Pi, etc.) and connected to your inverter. 
 In [VRM](https://vrm.victronenergy.com/) look under the device list under your installation. If you can see the Gateway (GX) and Ve.Bus System (inverter) then your GX is ready.
