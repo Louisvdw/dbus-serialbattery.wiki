@@ -1,4 +1,6 @@
 ## NB!! Before you begin
+**The driver does not do any setup of your BMS/Battery. You need to have a working battery before you start**
+
 The driver currently implement some hard limits. Make sure your device is set up correctly and can handle these limits before you install.
  * 50A charge (to lower this see 2. below Settings for your GX)
  * 60A discharge (to lower this see 2. below Settings for your GX)
@@ -24,13 +26,12 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
 
 
 ## To install or Update
-**CerboGX users cannot use the the Automatic installer**
+**CerboGX users cannot use the the Automatic installer. Use SSH option instead.**
 
 ### Automatic Installer option: 
 1. Download and copy the [latest release venus-data.tar.gz](https://github.com/Louisvdw/dbus-serialbattery/releases) to the root of a USB flash drive that is in Fat32 format. (A SD card is also an option for GX devices, but not for Raspberry Pi)
 2. Plug the flash drive/SD into the Venus device and reboot. It will automatically extract and install to the correct locations and try the driver on any connected devices. 
-
-(The Cerbo GX currently has an known issue where this install method is not working. It should be fixed in future VenusOS releases.)
+3. Reboot the GX (in Remote Console go to Settings -> General -> Reboot?)
 
 
 ### SSH installer script option:
@@ -40,6 +41,8 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list under your i
   > wget https://raw.githubusercontent.com/Louisvdw/dbus-serialbattery/master/etc/dbus-serialbattery/installrelease.sh
 
   > sh installrelease.sh
+
+  > reboot
 
 
 ### install Spesific version/testing option:
