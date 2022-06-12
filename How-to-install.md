@@ -9,6 +9,8 @@ The driver currently implement some hard limits. Make sure your device is set up
 
 The cell voltages is used along with the cell count to set the battery voltage(e.g. for 16cells your battery min voltage will be 3.1x16=49.6V and max coltage 3.45x16=55.2V
 
+If you have other custom scripts installed, installing the driver might break that if they require /data/rc.local to work. 
+
 ## Settings for your BMS/Battery
 You need to first set up your BMS hardware to match your cells. You would do this if you build you own battery, or or manufacturer/installer have done this for you. 
 The important steps:
