@@ -27,9 +27,11 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list for your ins
 
 3. You also need to connect your BMS to the VenusOS device using a serial interface. Use the cable for your BMS or a Victron branded USB->RS485 or USB->Ve.Direct(RS232) cable for best compatibility. Most FTDI/FT232R/CH340G USB->serial also works (make sure it is not a fake if you don't want issues, as fakes do not have unique serialnumbers which cause problems). The FT232R and CH340G already has a driver included in the VenusOS. **NB!  Only connect the Ground, Rx & Tx to the BMS** unless using a isolated cable like the Victron cables.
 
-
 ## To install or Update
 **CerboGX users cannot use the the Automatic installer. Use SSH option instead.**
+
+### Installation video: 
+[![dbus-serialbattery install](https://img.youtube.com/vi/Juht6XGLcu0/0.jpg)](https://www.youtube.com/watch?v=Juht6XGLcu0)
 
 ### Automatic Installer option: 
 1. Download and copy the [latest release venus-data.tar.gz](https://github.com/Louisvdw/dbus-serialbattery/releases) to the root of a USB flash drive that is in Fat32 format. (A SD card is also an option for GX devices, but not for Raspberry Pi)
