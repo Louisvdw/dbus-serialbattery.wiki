@@ -66,6 +66,8 @@ You can disable the driver so that it will not be run by the GX device.
 To do that run the following command in SSH.
  > sh /data/etc/dbus-serialbattery/disabledriver.sh
 
+You also need to configure your MPPTs to run in Stand alone mode again. Follow the Victron guide for [Err 67 - BMS Connection lost](https://www.victronenergy.com/live/mppt-error-codes#err_67_-_bms_connection_lost).
+
 ### Enable
 To enable the driver again you can run the installer
  > sh /data/etc/dbus-serialbattery/installrelease.sh
