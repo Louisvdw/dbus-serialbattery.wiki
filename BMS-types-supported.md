@@ -6,11 +6,11 @@
 ### MNB spi BMS (disabled by default as it requires aditional manual step to install.
 ### JKBMS / Heltec BMS
 ### Renogy BMS
+### ECS GreenMeter
+### Tian Power (LifePower / Revov)
 
 # Planned support
-For a list of requested support for BMS types see the issue list
+For a list of requested support for BMS types see the issue list and vote for the next one to be supported
 https://github.com/Louisvdw/dbus-serialbattery/issues?q=is%3Aissue+is%3Aopen+label%3Abattery
-
-Vote for you BMS if you would like to see it supported next.
 
 If you would like to donate hardware or would like to help testing a spesific BMS please get in contact.
