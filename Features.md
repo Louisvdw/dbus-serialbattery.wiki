@@ -42,18 +42,18 @@ When your battery is close to empty the reduced dicharge current will limit that
 
 
 ## Battery feature comparison
-| Feature | JBD/LLT | Daly | ANT | MNB | JKBMS | RENOGY |
-| ---: | --- | --- | --- | --- | --- | --- |
-| State Of Charge | Yes | Yes | Yes | Yes | Yes | Yes |
-| Voltage | Yes | Yes | Yes | Yes | Yes | Yes |
-| Current | Yes | Yes | Yes | Yes | Yes | Yes |
-| Power | Yes | Yes | Yes | Yes | Yes | Yes |
-| battery temperature | Yes | Yes | Yes | Yes | Yes | Yes |
-| min/max cell voltages | Yes | Yes | Yes | Yes | Yes | Yes |
-| raise alarms from the BMS | Yes | ~~No~~ | Yes | Yes | Yes | Yes |
-| available capacity | Yes | Yes | Yes | Yes | Yes | Yes |
-| remaining capacity | Yes | Yes | Yes | Yes | Yes | Yes |
-| total Ah drawn | ~~No~~ | ~~No~~ | Yes | ~~No~~ | ~~No~~ | ~~No~~ |
-| history of charge cycles | Yes | Yes | Yes | Yes | Yes | Yes |
-| set battery parameters | Fixed | Fixed | Fixed | Fixed | Fixed | Fixed |
-| Charge current control | Yes | Yes | Yes | Yes | Yes | Yes |
+| Feature | JBD/LLT | Daly | ANT | MNB | JKBMS | RENOGY | TIAN/LIFE Power | ECS |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| State Of Charge | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Voltage | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Current | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Power | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| battery temperature | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| min/max cell voltages | Yes | Yes | Yes | Yes | Yes | Yes | Yes | No |
+| raise alarms from the BMS | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes(no Cells yet) |
+| available capacity | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| remaining capacity | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| total Ah drawn | Calc | Calc | Yes | Calc | Calc | Calc | Calc | Calc |
+| history of charge cycles | Yes | Yes | Yes | Yes | Yes | Yes | Yes | No |
+| set battery parameters | Fixed | Fixed | Fixed | Fixed | Fixed | Fixed | Fixed | Yes |
+| Charge current control | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
