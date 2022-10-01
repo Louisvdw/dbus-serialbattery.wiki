@@ -1,27 +1,17 @@
 # dbus-serialbattery
 This is a driver for VenusOS devices (any GX device sold by Victron or a Raspberry Pi running the VenusOS image). 
 
-The driver will communicate with a Battery Management System (BMS) that support serial communication (RS232 or RS485) 
-Modbus RTU type commands and publish this data to the dbus used by VenusOS. The main purpose is to supply up to date State Of Charge (SOC) values
-to the inverter, but many extra parameters is also published if available from the BMS.
+The driver will communicate with a Battery Management System (BMS) that support serial communication (RS232, RS485 or TTL UART) and publish this data to the VenusOS system. The main purpose is to act as a Battery Monitor in your GX and supply State Of Charge (SOC) and other values to the inverter.
 
-Donations:
-
-If you would like to donate to this project, you can buy me a Ko-Fi. Get in contact if you would like to donate hardware.
+Supporting this project:
+If you find this driver helpful please considder supporting this project. You can buy me a Ko-Fi or get in contact if you would like to donate hardware.
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/Z8Z73LCW1) or using [Paypal.me](https://paypal.me/innernet)
 
 
-Driver support:
- * GX device running VenusOS version 2.40 or later. 
+Driver require:
+ * GX device running VenusOS version 2.80 or later. 
 
- * LLT Power BMS
- * Jiabaida JBD BMS
- * Overkill Solar BMS
- * Smart Daly BMS 
- * Sinowealth based Daly BMS 
- * ANT BMS
- * JKBMS BMS
 
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/GXvalues.png" alt="VenusOS values" width="50%" height="50%">
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/VRMChargeLimits.png" alt="VenusOS values" width="50%" height="50%">
