@@ -43,7 +43,7 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list for your ins
 **( Require [root access](https://www.victronenergy.com/live/ccgx:root_access) )**
 1. Log into your VenusOS device using a SSH client like Putty or bash 
 2. Run these commands to install or update to the latest release version. 
-  > wget https://raw.githubusercontent.com/Louisvdw/dbus-serialbattery/master/etc/dbus-serialbattery/installrelease.sh
+  > wget -O https://raw.githubusercontent.com/Louisvdw/dbus-serialbattery/master/etc/dbus-serialbattery/installrelease.sh
 
   > sh installrelease.sh
 
@@ -54,7 +54,7 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list for your ins
 **( Require [root access](https://www.victronenergy.com/live/ccgx:root_access) )**
 1. Log into your VenusOS device using a SSH client like Putty or bash 
 2. Download the version you need using the command below replacing the URL with the link to the venus-data.tar.gz version you need
-  > wget _**venus-data-URL**_
+  > wget -O _**venus-data-URL**_
 3. Run this script command to install the update from the same location 
   > tar -zxf venus-data.tar.gz -C /data
 
