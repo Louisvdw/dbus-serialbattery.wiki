@@ -78,6 +78,9 @@ The smallest limit from all enabled will apply.
 
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/VRMChargeLimits.png" alt="VenusOS values" width="50%" height="50%">
 
+## Charge voltage control management 
+### Cell voltage penalty
+### Float voltage emulation
 
 ## Battery feature comparison
 | Feature | JBD/LLT | Daly | ANT | MNB | JKBMS | RENOGY | TIAN/LIFE Power | ECS |
