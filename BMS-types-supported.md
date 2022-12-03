@@ -6,7 +6,7 @@
 ### MNB spi BMS (disabled by default as it requires aditional manual step to install.
 ### JKBMS / Heltec BMS
 ### Renogy BMS
-### ECS GreenMeter
+### ECS GreenMeter with LiPro
 ### Tian Power (LifePower / Revov)
 
 # Planned support
