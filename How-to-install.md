@@ -1,5 +1,6 @@
 ## NB!! Before you begin
 **The driver does not do any setup of your BMS/Battery. You need to have a working battery before you start**
+
 **From release v0.12 you need to be running VenusOS firmware 2.80 or higher**
 
 The driver currently implement some hard limits. Make sure your device is set up correctly and can handle these limits before you install.
@@ -13,19 +14,19 @@ The cell voltages is used along with the cell count to set the battery voltage(e
 If you have other custom scripts installed, installing the driver might break that if they require /data/rc.local to work. 
 
 ## Settings for your BMS/Battery
-You need to first set up your BMS hardware to match your cells. You would do this if you build you own battery, or or manufacturer/installer have done this for you. 
+You need to first set up your BMS hardware to match your cells. You would do this if you build you own battery, or your manufacturer/installer have done this for you. 
 The important steps:
  * Use the same cells (type, branch and capacity) and make sure they are balanced.
- * You need to correctly set your battery capacity to match the cells you are using. Your SOC calculation will be wrong otherwise. If you use 120Ah cells then your battery capacity will be 120Ah, etc.
+ * You need to correctly set your battery capacity to match the cells you are using. Your SOC calculation in your BMS will be wrong otherwise. If you use 120Ah cells then your battery capacity will be 120Ah, etc.
  * You need to correctly set your min/max cell protection voltages. These are voltage when your BMS will disconnect to protect your cells like 2.85V and 3.65V. Your driver limits should be between these - not the same.
 
 ## Settings for your GX device
 1. You need to have a VenusOS device set up and running on your GX system (VenusGX, Cerbo, Raspberry Pi, etc.) and connected to your inverter. 
 In [VRM](https://vrm.victronenergy.com/) look under the device list for your installation. If you can see the Gateway (GX) and Ve.Bus System (inverter) then your GX is ready.
-2. On your GX device you should set DVCC On. This will enable your battery to request charge parameters. All the Share Sense option can be Off. If your battery works with lower limits, enable Limit Charge Current , Limit managed battery Charge Voltage and set the lower values as required. You can also enable Limit inverter power for Discharge Current limit under ESS. These settings will be remembered between updates. **require VenusOS (2.65+)**
+2. On your GX device you should set DVCC On. This will enable your battery to request charge parameters. All the Share Sense option can be Off. If your battery works with lower limits, enable Limit Charge Current , Limit managed battery Charge Voltage and set the lower values as required. You can also enable Limit inverter power for Discharge Current limit under ESS. These settings will be remembered between updates.
 <img src="https://github.com/Louisvdw/dbus-serialbattery/blob/master/images/DVCC.png" alt="DVCC values" width="50%" height="50%">
 
-3. You also need to connect your BMS to the VenusOS device using a serial interface. Use the cable for your BMS or a Victron branded USB->RS485 or USB->Ve.Direct(RS232) cable for best compatibility. Most FTDI/FT232R/CH340G USB->serial also works (make sure it is not a fake if you don't want issues, as fakes do not have unique serialnumbers which cause problems). The FT232R and CH340G already has a driver included in the VenusOS. **NB!  Only connect the Ground, Rx & Tx to the BMS** unless using a isolated cable like the Victron cables.
+3. You also need to connect your BMS to the VenusOS device using a serial interface. Use the cable for your BMS or a Victron branded USB->RS485 or USB->Ve.Direct(RS232) cable for best compatibility. Most FTDI/FT232R/CH340G USB->serial also works. The FT232R and CH340G already has a driver included in the VenusOS. **NB!  Only connect the Ground, Rx & Tx to the BMS** unless using an isolated cable.
 
 ## To install or Update
 **CerboGX users cannot use the the Automatic installer. Use SSH option instead.**
@@ -58,6 +59,7 @@ In [VRM](https://vrm.victronenergy.com/) look under the device list for your ins
 3. Run this script command to install the update from the same location 
   > tar -zxf venus-data.tar.gz -C /data
 
+  > reboot
 
 ## Disable the driver
 
@@ -88,6 +90,8 @@ Edit the source to update the constants.
 `MAX_BATTERY_CURRENT = 50.0`
 
 `MAX_BATTERY_DISCHARGE_CURRENT = 60.0`
+
+If you use the cell voltage limits or temperature limits you also need to adjust their values to match the new current
 
 ### How to edit utils.py
 There are 2 ways to edit it.
