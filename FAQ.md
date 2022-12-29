@@ -82,3 +82,13 @@ This will be much faster to do if you use the Keep Batteries changed in ESS opti
 
 Balancing works when ever 1 cell go above the balance threshold, so you are trying to find the battery voltage where that one cell is above the threshold but below the high voltage alarm (e.g. 3.45V - 3.65V) and then giving the balancers time to work down the high cell with the small balance currents (50mA to 200mA).
 
+## Fix white screen after install
+Normally this will happen if you were on an older firmware for your GX.
+You can remove the GUI changes or update your GX firmware to solve this.
+
+Remove GUI changes
+> cp -f /opt/victronenergy/gui/qml/PageBattery.qml.backup /opt/victronenergy/gui/qml/PageBattery.qml
+reboot
+
+Update firmware run
+> /opt/victronenergy/swupdate-scripts/check-updates.sh
