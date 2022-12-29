@@ -1,7 +1,8 @@
 ## NB!! Before you begin
 **The driver does not do any setup of your BMS/Battery. You need to have a working battery before you start**
 
-**From release v0.12 you need to be running VenusOS firmware 2.80 or higher**
+**From release v0.12 you need to be running VenusOS firmware 2.80 or higher** 
+Note! The current version require firmware 2.91 or 2.92 or you will see a white screen after the install. I will remove this note when that issue is fixed. 
 
 The driver currently implement some hard limits. Make sure your device is set up correctly and can handle these limits before you install.
  * 50A charge (to lower this see 2. below Settings for your GX)
