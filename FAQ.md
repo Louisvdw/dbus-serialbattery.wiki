@@ -40,32 +40,46 @@ You can add both to your system and in the newer VenusOS firmwares you can selec
 Set the BMS as the Battery Monitor of your system so that it can read the alarm and cell data to manage your GX system. If you don't these alarms will be ignored and the system will keep on (dis)charging the battery even if a problem alarm is raised. The BMS will react by disconnecting the battery for protection and your inverter will go offline.
 
 
-## Why is the Max cell voltage set to 3.45V?
-(Most home power systems use LifePO4 cells that are 3.2V. This explanation is the same but with different voltages for a 3.7V cell system)
+## Why is the Max cell voltage set to `3.45V`?
+(Most home power systems use LifePO4 cells that are `3.2V`. This explanation is the same but with different voltages for a `3.7V` cell system)
 
-The default MAX_CELL_VOLTAGE and MIN_CELL_VOLTAGE that is set in the driver is to get your battery to full charge without any cell going into protection. This is used to calculate the max voltage for the battery that we ask the chargers to charge the battery too.
+The default `MAX_CELL_VOLTAGE` and `MIN_CELL_VOLTAGE` that is set in the driver is to get your battery to full charge without any cell going into protection. This is used to calculate the max voltage for the battery that we ask the chargers to charge the battery too.
 
-3.65V will be the protection voltage of a cell for most BMS while 3.45V is considered full charge.
-If you set your charger to aim for 3.65V it means you are aiming to reach the protection voltage (which it will, and raise an alert). Even 3.64V is too close.
-If you look at your cells you will see that it takes hours of charging to go from 3.2V to 3.4V, but from 3.45V to 3.6+V can be in just a second. This give no time for balancing to kick in, thus one cell will reach 3.65V while most of the rest will still be around 3.45V (assuming all your cells are closely balanced. This is much worse if they are not). This all gets multiplied by the cell count that you have.
+`3.65V` will be the protection voltage of a cell for most BMS while 3.45V is considered full charge.
+If you set your charger to aim for `3.65V` it means you are aiming to reach the protection voltage (which it will, and raise an alert). Even `3.64V` is too close.
+If you look at your cells you will see that it takes hours of charging to go from `3.2V` to `3.4V`, but from `3.45V` to `3.6+V` can be in just a second. This give no time for balancing to kick in, thus one cell will reach `3.65V` while most of the rest will still be around 3.45V (assuming all your cells are closely balanced. This is much worse if they are not). This all gets multiplied by the cell count that you have.
 
 An example might help (using a 8 sell batery):
-If we aim for 3.45V per cell that will tell the charger to charge to 27.60V (3.45V x 8)
-If we aim for 3.64V per cell that will tell the charger to charge to 29.12V (3.64V x 8)
-Now say all our cells are almost full. That would mean they are close to 3.45V or 27.6V while we are requesting the battery to go up to 29.12V or another 1.52V.
-The first cell that is a bit more full than the rest will jump from 3.45V to 3.65V and raise an alarm, but it is only an increase of 0.2V which mean while one cell should be protected we are asking the charger to increase the voltage another 1.32V cause it thinks we are not full yet.
+If we aim for `3.45V` per cell that will tell the charger to charge to `27.60V` (`3.45V x 8`)
+If we aim for `3.64V` per cell that will tell the charger to charge to `29.12V` (`3.64V x 8`)
+Now say all our cells are almost full. That would mean they are close to `3.45V` or `27.6V` while we are requesting the battery to go up to `29.12V` or another `1.52V`.
+The first cell that is a bit more full than the rest will jump from `3.45V` to `3.65V` and raise an alarm, but it is only an increase of `0.2V` which mean while one cell should be protected we are asking the charger to increase the voltage another `1.32V` cause it thinks we are not full yet.
 If this continues the BMS will disconnect and your power will trip.
 
-Now if you still do want to aim for 3.65V per cell you will have to change the setting on your BMS so that the BMS protection only kick in at a higher voltage (e.g. 3.85V), but I WOULD NOT RECOMMEND THIS if you want your battery to last a long time.
+Now if you still do want to aim for 3.65V per cell you will have to change the setting on your BMS so that the BMS protection only kick in at a higher voltage (e.g. `3.85V`), but I WOULD NOT RECOMMEND THIS if you want your battery to last a long time.
 
-You get most of the power from the cells between 3.1V - 3.45V and you will have less issues. 
+You get most of the power from the cells between `3.1V - 3.45V` and you will have less issues. 
+
+![lfp-charge-discharge-curves](https://user-images.githubusercontent.com/12592765/231790137-f2b9a3d5-e901-44db-906e-a6f89a28f734.jpg)
 
 
-## Does the driver work for 3.7V based cells also?
-Yes, but you will [need to adjust](https://github.com/Louisvdw/dbus-serialbattery/wiki/How-to-install#how-to-increase-the-default-limits) the MAX_CELL_VOLTAGE and MIN_CELL_VOLTAGE values for 3.7V cells instead of the default 3.2V cells.
-Recommended values for 3.7V cells are:
+
+## Why is the charging/discharging current limit (CCL/DCL) smaller than the set one?
+### Driver version <= v0.14.3
+Check in the `utils.py`, if you have set one of this to true. If yes, then you also have to change the corresponding limits.
+* `CCCM_CV_ENABLE = True` then modify the highest value (60) `MAX_CHARGE_CURRENT_CV = [0, 2, 30, 60]` to the same value or bigger as `MAX_BATTERY_CHARGE_CURRENT`
+* `DCCM_CV_ENABLE = True` then modify `MAX_DISCHARGE_CURRENT_CV = [0, 5, 30, 60]` 
+* `CCCM_T_ENABLE = True` then modify `MAX_CHARGE_CURRENT_T = [0, 28, 60, 60, 28, 0]`
+* `DCCM_T_ENABLE = True` then modify `MAX_DISCHARGE_CURRENT_T = [0, 28, 60, 60, 28, 0]`
+
+
+## Does the driver work for `3.7V` based cells also?
+Yes, but you will [need to adjust](https://github.com/Louisvdw/dbus-serialbattery/wiki/How-to-install#how-to-increase-the-default-limits) the `MAX_CELL_VOLTAGE` and `MIN_CELL_VOLTAGE` values for `3.7V` cells instead of the default `3.2V` cells.
+Recommended values for `3.7V` cells are:
+```
 MAX_CELL_VOLTAGE = 4.0
 MIN_CELL_VOLTAGE = 3.6
+```
 
 
 ## Why do I get a High Voltage alarm?
@@ -76,19 +90,23 @@ If you receive High Voltage alarms that would indicate your battery is
 So asuming you have set the max battery voltage for what the battery require, you then need to help the battery to get the cells balanced. You do that by  lowering the max voltage to a level where you don’t get high voltage alarms anymore and then slowly over a few weeks you can increase the max voltage to where it should be. This will give the balancers time to work. 
 
 In your GX settings go to the DVCC menu and activate the "Limit managed battery charge voltage" feature and lower the "Maximum Charge Voltage".
-Drop your voltage to 0.2V lees that normal and then increase it every day by 0.05V if you did not get a High Voltage alarm during the previous day. If you did get an alarm leave it unchanged for another day.
+Drop your voltage to `0.2V` lees that normal and then increase it every day by `0.05V` if you did not get a High Voltage alarm during the previous day. If you did get an alarm leave it unchanged for another day.
 Do this until you get to the original max charge voltage for your battery.
 This will be much faster to do if you use the Keep Batteries changed in ESS option while you are doing this.
 
-Balancing works when ever 1 cell go above the balance threshold, so you are trying to find the battery voltage where that one cell is above the threshold but below the high voltage alarm (e.g. 3.45V - 3.65V) and then giving the balancers time to work down the high cell with the small balance currents (50mA to 200mA).
+Balancing works when ever 1 cell go above the balance threshold, so you are trying to find the battery voltage where that one cell is above the threshold but below the high voltage alarm (e.g. `3.45V - 3.65V`) and then giving the balancers time to work down the high cell with the small balance currents (50mA to 200mA).
 
 ## Fix white screen after install
 Normally this will happen if you were on an older firmware for your GX.
 You can remove the GUI changes or update your GX firmware to solve this.
 
 Remove GUI changes
-> cp -f /opt/victronenergy/gui/qml/PageBattery.qml.backup /opt/victronenergy/gui/qml/PageBattery.qml
+```bash
+cp -f /opt/victronenergy/gui/qml/PageBattery.qml.backup /opt/victronenergy/gui/qml/PageBattery.qml
 reboot
+```
 
 Update firmware run
-> /opt/victronenergy/swupdate-scripts/check-updates.sh
+```bash
+/opt/victronenergy/swupdate-scripts/check-updates.sh
+```
