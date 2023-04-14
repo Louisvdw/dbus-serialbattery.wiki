@@ -96,6 +96,10 @@ This will be much faster to do if you use the Keep Batteries changed in ESS opti
 
 Balancing works when ever 1 cell go above the balance threshold, so you are trying to find the battery voltage where that one cell is above the threshold but below the high voltage alarm (e.g. `3.45V - 3.65V`) and then giving the balancers time to work down the high cell with the small balance currents (50mA to 200mA).
 
+## Why is the battery current inverted?
+Some Daly BMS send the current as inverted value. This can be correted by setting `INVERT_CURRENT_MEASUREMENT` to `-1`.
+
+
 ## Fix white screen after install
 Normally this will happen if you were on an older firmware for your GX.
 You can remove the GUI changes or update your GX firmware to solve this.
@@ -110,3 +114,6 @@ Update firmware run
 ```bash
 /opt/victronenergy/swupdate-scripts/check-updates.sh
 ```
+
+## Can the driver be used as monitor only?
+If you like to use the driver to only show the cell voltages and to not interact with the Victron System, then this unfortunately is not possible. A workaround is to use a separate Raspberry Pi to just show the battery details.
