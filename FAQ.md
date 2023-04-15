@@ -117,3 +117,6 @@ Update firmware run
 
 ## Can the driver be used as monitor only?
 If you like to use the driver to only show the cell voltages and to not interact with the Victron System, then this unfortunately is not possible. A workaround is to use a separate Raspberry Pi to just show the battery details.
+
+## How many USB to serial adapters can I connect?
+It seems that the Victron GX device has a limit of maximum 8 USB to serial adapters. See [issue #422](https://github.com/Louisvdw/dbus-serialbattery/issues/422)
