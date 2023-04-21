@@ -1,2 +1,2 @@
 # NOTE
-The Wiki was moved to a new location: https://louisvdw.github.io/dbus-serialbattery/troubleshooting/faq
+The Wiki was moved to a new location: https://louisvdw.github.io/dbus-serialbattery/troubleshoot/faq
